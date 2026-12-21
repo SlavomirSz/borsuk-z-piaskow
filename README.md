@@ -1,6 +1,6 @@
-# Borduk z Piasków
+# Borsuk z Piasków
 
-Polskojęzyczna gra przeglądarkowa PWA: **„Borduk z Piasków. Fryzjerska Klątwa”**.
+Polskojęzyczna gra przeglądarkowa PWA: **„Borsuk z Piasków. Fryzjerska Klątwa”**.
 Sterowanie działa na komputerze i telefonie, a cała gra jest osadzona w jednym pliku `index.html`.
 
 ## Zawartość
