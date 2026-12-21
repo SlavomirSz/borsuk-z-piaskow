@@ -45,7 +45,7 @@ const TH=[
 {n:'Piramida Mykerinosa',a:'#102a4a',b:'#2a8c94',w:'#2a5560',g:'#4f8782',t:'#27504d',sun:'#e8f6ff'}];
 // gp=przepaście, sp=kolce, pl=platformy [kol,wiersz,szer], mu=mumie [kol,wiersz podłoża], co=znajdźki [kol,wiersz,ile,typ], cp=checkpointy
 const LV=[
-{w:70,gp:[[18,2],[30,3],[48,3]],sp:[[24,2],[56,2]],pl:[[17,6,3],[31,7,1],[40,6,3],[49,7,1],[55,6,4]],mu:[[26,9],[36,9],[58,9]],co:[[5,8,3,0],[17,5,3,0],[30,6,3,1],[40,5,3,0],[44,8,2,0],[55,5,4,0],[62,8,2,1]],cp:[[33,9],[51,9]]},
+{w:70,gp:[[18,2],[30,3],[48,3]],sp:[[24,2],[56,2]],pl:[[17,7,3],[31,7,1],[40,6,3],[49,7,1],[57,6,4]],mu:[[26,9],[36,9],[58,9]],co:[[5,8,3,0],[17,5,3,0],[30,6,3,1],[40,5,3,0],[44,8,2,0],[55,5,4,0],[62,8,2,1]],cp:[[33,9],[51,9]]},
 {w:90,gp:[[12,3],[26,3],[40,3],[58,3],[72,3]],sp:[[18,2],[33,2],[48,2],[52,2],[66,3],[80,2]],pl:[[14,6,3],[20,6,3],[27,7,1],[36,5,3],[41,7,1],[44,6,3],[55,6,3],[59,7,1],[63,6,3],[73,7,1],[77,6,3]],mu:[[22,9],[30,9],[45,9],[69,9],[77,9],[37,5]],co:[[6,8,4,0],[14,5,3,1],[20,5,3,0],[26,6,3,1],[36,4,3,1],[40,6,3,0],[44,5,3,0],[55,5,3,0],[58,6,3,1],[63,5,3,0],[72,6,3,1],[82,8,3,0]],cp:[[31,9],[62,9]]},
 {w:110,gp:[[10,3],[22,3],[34,3],[46,3],[60,3],[76,3],[92,3]],sp:[[16,2],[28,2],[40,3],[52,2],[56,2],[66,3],[70,2],[84,3],[98,2]],pl:[[11,7,1],[13,6,3],[16,6,2],[23,7,1],[24,5,3],[35,7,1],[36,6,3],[41,6,3],[47,7,1],[48,5,3],[52,6,3],[56,6,2],[61,7,1],[62,6,3],[67,6,3],[77,7,1],[78,6,2],[85,6,3],[93,7,1],[95,5,3],[100,6,2]],mu:[[19,9],[31,9],[44,9],[50,9],[64,9],[73,9],[81,9],[89,9],[25,5],[37,6],[49,5],[63,6],[86,6]],co:[[4,8,4,0],[13,5,3,1],[22,6,3,0],[24,4,3,1],[36,5,3,0],[41,5,3,1],[46,6,3,0],[48,4,3,1],[52,5,3,0],[62,5,3,0],[67,5,3,1],[78,5,2,0],[85,5,3,1],[92,6,3,0],[95,4,3,1],[100,5,2,0]],cp:[[26,9],[59,9],[91,9]]}];
 const NPC=[
@@ -99,7 +99,7 @@ cur={x:2*T,y:9*T-20};npc={x:(WN-4)*T,y:9*T};shots=[];parts=[];hearts=3;ls=score;
 p={x:cur.x,y:cur.y,vx:0,vy:0,w:16,h:20,dir:1,gr:0,cy:0,jt:0,inv:3};cam.x=0}
 function col(o,ax){const c0=Math.floor(o.x/T),c1=Math.floor((o.x+o.w-.01)/T),r0=Math.floor(o.y/T),r1=Math.floor((o.y+o.h-.01)/T);
 for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(tl(c,r)===1){
-if(ax){o.x=o.vx>0?c*T-o.w:(c+1)*T;o.vx=0}else{if(o.vy>0){o.y=r*T-o.h;o.gr=1}else o.y=(r+1)*T;o.vy=0}}}
+if(ax){o.x=o.vx>0?c*T-o.w:(c+1)*T;o.vx=0}else{if(o.vy>0){o.y=r*T-o.h;o.gr=1}else o.y=(r+1)*T;o.vy=0}return}}
 function spawn(n,x,y,c,v){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*v;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,l:.5+Math.random()*.4,c,s:2+Math.random()*2})}}
 function kill(m){m.st=1;m.t=0;score+=100;sfx.hit();spawn(16,m.x+10,m.y+11,'#eadfbd',150);spawn(6,m.x+10,m.y+11,'#ffd23a',120)}
 function hurt(k){if(p.inv>0)return;hearts--;sfx.hurt();spawn(14,p.x+8,p.y+10,'#fff',160);
@@ -110,10 +110,8 @@ function upd(dt){time+=dt;jb-=dt;fb-=dt;fcd-=dt;p.inv-=dt;p.jt+=dt;
 const mv=K.r-K.l;p.vx+=(mv*150-p.vx)*Math.min(1,dt*(p.gr?16:9));if(mv)p.dir=mv;
 p.cy=p.gr?.1:p.cy-dt;
 if(jb>0&&p.cy>0){p.vy=-520;p.cy=0;jb=0;p.gr=0;p.jt=0;sfx.jump()}
-if(!K.j&&p.vy<-260&&p.jt>.06)p.vy=-260;
 p.vy=Math.min(p.vy+1500*dt,700);
 p.x+=p.vx*dt;col(p,1);p.y+=p.vy*dt;p.gr=0;col(p,0);
-if(p.y>196&&p.y<264&&tl(Math.floor((p.x+8)/T),9)===1&&tl(Math.floor((p.x+8)/T),10)===1){p.y=196;p.vy=0;p.gr=1}
 if(fb>0&&fcd<=0){shots.push({x:p.x+8+p.dir*10,y:p.y+9,vx:p.dir*320,t:0});fcd=.32;fb=0;sfx.cut()}
 shots=shots.filter(s=>{s.x+=s.vx*dt;s.t+=dt;
 if(s.t>.8||tl(Math.floor(s.x/T),Math.floor(s.y/T))===1){spawn(4,s.x,s.y,'#ddd',60);return false}
