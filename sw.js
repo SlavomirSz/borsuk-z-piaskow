@@ -1,4 +1,4 @@
-const C = 'borduk-v1';
+const C = 'borsuk-v1';
 const A = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Borduk z Piasków. Fryzjerska Klątwa</title>
+<title>Borsuk z Piasków. Fryzjerska Klątwa</title>
 <meta name="theme-color" content="#2a1a0a">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦡%3C/text%3E%3C/svg%3E">
@@ -45,7 +45,7 @@ const TH=[
 {n:'Piramida Mykerinosa',a:'#102a4a',b:'#2a8c94',w:'#2a5560',g:'#4f8782',t:'#27504d',sun:'#e8f6ff'}];
 // gp=przepaście, sp=kolce, pl=platformy [kol,wiersz,szer], mu=mumie [kol,wiersz podłoża], co=znajdźki [kol,wiersz,ile,typ], cp=checkpointy
 const LV=[
-{w:70,gp:[[14,2],[30,3],[48,3]],sp:[[22,2],[56,2]],pl:[[17,6,3],[31,7,1],[40,6,3],[49,7,1],[55,6,4]],mu:[[26,9],[36,9],[58,9]],co:[[5,8,3,0],[17,5,3,0],[30,6,3,1],[40,5,3,0],[44,8,2,0],[55,5,4,0],[62,8,2,1]],cp:[[33,9],[51,9]]},
+{w:70,gp:[[18,2],[30,3],[48,3]],sp:[[24,2],[56,2]],pl:[[17,6,3],[31,7,1],[40,6,3],[49,7,1],[55,6,4]],mu:[[26,9],[36,9],[58,9]],co:[[5,8,3,0],[17,5,3,0],[30,6,3,1],[40,5,3,0],[44,8,2,0],[55,5,4,0],[62,8,2,1]],cp:[[33,9],[51,9]]},
 {w:90,gp:[[12,3],[26,3],[40,3],[58,3],[72,3]],sp:[[18,2],[33,2],[48,2],[52,2],[66,3],[80,2]],pl:[[14,6,3],[20,6,3],[27,7,1],[36,5,3],[41,7,1],[44,6,3],[55,6,3],[59,7,1],[63,6,3],[73,7,1],[77,6,3]],mu:[[22,9],[30,9],[45,9],[69,9],[77,9],[37,5]],co:[[6,8,4,0],[14,5,3,1],[20,5,3,0],[26,6,3,1],[36,4,3,1],[40,6,3,0],[44,5,3,0],[55,5,3,0],[58,6,3,1],[63,5,3,0],[72,6,3,1],[82,8,3,0]],cp:[[31,9],[62,9]]},
 {w:110,gp:[[10,3],[22,3],[34,3],[46,3],[60,3],[76,3],[92,3]],sp:[[16,2],[28,2],[40,3],[52,2],[56,2],[66,3],[70,2],[84,3],[98,2]],pl:[[11,7,1],[13,6,3],[16,6,2],[23,7,1],[24,5,3],[35,7,1],[36,6,3],[41,6,3],[47,7,1],[48,5,3],[52,6,3],[56,6,2],[61,7,1],[62,6,3],[67,6,3],[77,7,1],[78,6,2],[85,6,3],[93,7,1],[95,5,3],[100,6,2]],mu:[[19,9],[31,9],[44,9],[50,9],[64,9],[73,9],[81,9],[89,9],[25,5],[37,6],[49,5],[63,6],[86,6]],co:[[4,8,4,0],[13,5,3,1],[22,6,3,0],[24,4,3,1],[36,5,3,0],[41,5,3,1],[46,6,3,0],[48,4,3,1],[52,5,3,0],[62,5,3,0],[67,5,3,1],[78,5,2,0],[85,5,3,1],[92,6,3,0],[95,4,3,1],[100,5,2,0]],cp:[[26,9],[59,9],[91,9]]}];
 const NPC=[
@@ -54,7 +54,7 @@ const NPC=[
 {n:'Pani Borsukowa',s:'No proszę! Cały Egipt obszedłeś z nożyczkami, mumie ostrzyżone, klątwa zdjęta… a bułki? No jasne, że sama muszę kupić. Wracamy do domu, obiad stygnie!',o:{sc:1.1,curl:1,apr:1}}];
 let W,H,SC,OX,OY,WN,LVL=0,g,mums,coins,cps,cur,shots,parts,npc,p,hearts=3,score=0,ls=0,st=0,time=0,jb=0,fb=0,fcd=0,best=0,muted=false,AC,mg,act,tt,last=0;
 const cam={x:0},K={l:0,r:0,j:0,f:0},hc={};
-try{best=+localStorage.getItem('borduk_best')||0;muted=localStorage.getItem('borduk_mute')==='1'}catch(e){}
+try{best=+localStorage.getItem('borsuk_best')||0;muted=localStorage.getItem('borsuk_mute')==='1'}catch(e){}
 $('mute').textContent=muted?'🔇':'🔊';
 function rs(){const d=Math.min(devicePixelRatio||1,3);W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d);SC=Math.min(W/VW,H/VH);OX=(W-VW*SC)/2;OY=(H-VH*SC)*(H>W?.3:.5)}
 addEventListener('resize',rs);rs();
@@ -63,7 +63,7 @@ function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)
 function tn(f,d,ty,f2,v,dl){if(!AC||muted)return;const t=AC.currentTime+(dl||0),o=AC.createOscillator(),q=AC.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);q.gain.setValueAtTime(v||.12,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q);q.connect(mg);o.start(t);o.stop(t+d+.02)}
 function ns(d,v,hp){if(!AC||muted)return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),q=AC.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp||2500;q.gain.value=v||.2;s.connect(f);f.connect(q);q.connect(mg);s.start()}
 const sfx={jump:()=>tn(280,.18,'square',640,.1),cut:()=>{ns(.12,.25);tn(1400,.08,'triangle',2400,.08)},hit:()=>{tn(300,.2,'sawtooth',90,.15);ns(.15,.15,800)},coin:()=>{tn(880,.08,'square',0,.1);tn(1320,.15,'square',0,.1,.07)},hurt:()=>tn(220,.4,'sawtooth',60,.18),fan:()=>[523,659,784,1046,784,1046].forEach((f,i)=>tn(f,.22,'square',0,.12,i*.13))};
-$('mute').onclick=()=>{au();muted=!muted;if(mg)mg.gain.value=muted?0:.5;$('mute').textContent=muted?'🔇':'🔊';try{localStorage.setItem('borduk_mute',muted?'1':'0')}catch(e){}};
+$('mute').onclick=()=>{au();muted=!muted;if(mg)mg.gain.value=muted?0:.5;$('mute').textContent=muted?'🔇':'🔊';try{localStorage.setItem('borsuk_mute',muted?'1':'0')}catch(e){}};
 /* ---------- sterowanie ---------- */
 function press(k,v){K[k]=v;if(v&&k==='j')jb=.12;if(v&&k==='f')fb=.12}
 const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'j',w:'j',W:'j',' ':'j',f:'f',F:'f',Enter:'f',Shift:'f'};
@@ -78,10 +78,10 @@ b.addEventListener('pointerdown',e=>{e.preventDefault();au();press(k,1);b.classL
 function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('s'),2600)}
 function show(html,btn,fn){$('tx').innerHTML=html;$('go').textContent=btn;act=fn;$('ov').classList.remove('h');K.l=K.r=K.j=K.f=0;$('go').focus({preventScroll:true})}
 $('go').onclick=()=>{au();$('ov').classList.add('h');$('go').blur();act&&act()};
-function save(){if(score>best){best=score;try{localStorage.setItem('borduk_best',best)}catch(e){}}}
+function save(){if(score>best){best=score;try{localStorage.setItem('borsuk_best',best)}catch(e){}}}
 addEventListener('pagehide',save);
 function hud(){const v={hp:'❤'.repeat(hearts)+'🖤'.repeat(3-hearts),lv:'Piramida '+(LVL+1)+'/3',sc:'⭐ '+score+' · 🏆 '+Math.max(best,score)};for(const k in v)if(hc[k]!==v[k]){hc[k]=v[k];$(k).textContent=v[k]}}
-function title(){st=0;show('<h1>Borduk z Piasków</h1><p><b>Fryzjerska Klątwa</b></p><p>Faraon rzucił klątwę: wszystkie mumie mają <i>bad hair day</i>! Polski borsuk z fryzjerskimi nożyczkami rusza przez trzy piramidy, żeby je ostrzyc i wrócić do rodziny.</p><p>🏆 Rekord: '+best+'</p><p style="font-size:13px">Telefon: przyciski na dole. Klawiatura: A/D lub ←/→ ruch, W/↑/Spacja skok, F/Enter/Shift nożyczki. Mumię możesz ostrzyc albo przeskoczyć jej na głowę.</p>','Graj!',newGame)}
+function title(){st=0;show('<h1>Borsuk z Piasków</h1><p><b>Fryzjerska Klątwa</b></p><p>Faraon rzucił klątwę: wszystkie mumie mają <i>bad hair day</i>! Polski borsuk z fryzjerskimi nożyczkami rusza przez trzy piramidy, żeby je ostrzyc i wrócić do rodziny.</p><p>🏆 Rekord: '+best+'</p><p style="font-size:13px">Telefon: przyciski na dole. Klawiatura: A/D lub ←/→ ruch, W/↑/Spacja skok, F/Enter/Shift nożyczki. Mumię możesz ostrzyc albo przeskoczyć jej na głowę.</p>','Graj!',newGame)}
 function newGame(){score=0;load(0);st=1;toast(TH[0].n)}
 function finish(){st=2;sfx.fan();const b=500+hearts*100,n=NPC[LVL],lastL=LVL===2;score+=b;save();
 show(lastL?'<h1>🏆 '+n.n+' wita Cię na szczycie!</h1><p>„'+n.s+'”</p><p>Wyprawa zakończona: klątwa zdjęta, mumie uczesane, a rodzina Borsuków znów razem.</p><p>⭐ Wynik: '+score+' (bonus +'+b+')<br>🏆 Rekord: '+best+'</p>':'<h1>'+n.n+'</h1><p>„'+n.s+'”</p><p>✨ Piramida zaliczona! Bonus +'+b+' pkt (razem '+score+')</p>',lastL?'Zagraj od nowa':'Następna piramida',()=>{if(lastL)newGame();else{load(LVL+1);st=1;toast(TH[LVL].n)}})}
@@ -96,7 +96,7 @@ mums=L.mu.map(q=>({x:q[0]*T+2,y:q[1]*T-22,x0:q[0]*T,d:Math.random()<.5?-1:1,v:38
 coins=[];L.co.forEach(q=>{for(let k=0;k<q[2];k++)coins.push({x:(q[0]+k)*T+12,y:q[1]*T+12,ty:q[3]})});
 cps=L.cp.map(q=>({x:q[0]*T+4,y:q[1]*T,on:0}));
 cur={x:2*T,y:9*T-20};npc={x:(WN-4)*T,y:9*T};shots=[];parts=[];hearts=3;ls=score;jb=fb=fcd=0;
-p={x:cur.x,y:cur.y,vx:0,vy:0,w:16,h:20,dir:1,gr:0,cy:0,jt:0,inv:1.2};cam.x=0}
+p={x:cur.x,y:cur.y,vx:0,vy:0,w:16,h:20,dir:1,gr:0,cy:0,jt:0,inv:3};cam.x=0}
 function col(o,ax){const c0=Math.floor(o.x/T),c1=Math.floor((o.x+o.w-.01)/T),r0=Math.floor(o.y/T),r1=Math.floor((o.y+o.h-.01)/T);
 for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(tl(c,r)===1){
 if(ax){o.x=o.vx>0?c*T-o.w:(c+1)*T;o.vx=0}else{if(o.vy>0){o.y=r*T-o.h;o.gr=1}else o.y=(r+1)*T;o.vy=0}}}
@@ -113,6 +113,7 @@ if(jb>0&&p.cy>0){p.vy=-520;p.cy=0;jb=0;p.gr=0;p.jt=0;sfx.jump()}
 if(!K.j&&p.vy<-260&&p.jt>.06)p.vy=-260;
 p.vy=Math.min(p.vy+1500*dt,700);
 p.x+=p.vx*dt;col(p,1);p.y+=p.vy*dt;p.gr=0;col(p,0);
+if(p.y>196&&p.y<264&&tl(Math.floor((p.x+8)/T),9)===1&&tl(Math.floor((p.x+8)/T),10)===1){p.y=196;p.vy=0;p.gr=1}
 if(fb>0&&fcd<=0){shots.push({x:p.x+8+p.dir*10,y:p.y+9,vx:p.dir*320,t:0});fcd=.32;fb=0;sfx.cut()}
 shots=shots.filter(s=>{s.x+=s.vx*dt;s.t+=dt;
 if(s.t>.8||tl(Math.floor(s.x/T),Math.floor(s.y/T))===1){spawn(4,s.x,s.y,'#ddd',60);return false}
@@ -125,7 +126,7 @@ mums=mums.filter(m=>!(m.st&&m.t>3));
 const bx=p.x+3,by=p.y+4,bw=p.w-6,bh=p.h-4;
 for(let r=Math.floor(by/T);r<=Math.floor((by+bh)/T);r++)for(let c=Math.floor(bx/T);c<=Math.floor((bx+bw)/T);c++)
 if(tl(c,r)===2&&r>=0&&bx<c*T+20&&bx+bw>c*T+4&&by+bh>r*T+12)hurt(1);
-if(p.y>ROWS*T+30){p.inv=0;hurt(1)}
+if(p.y>ROWS*T+30){hurt(1)}
 for(const k of cps)if(!k.on&&Math.abs(p.x+8-k.x)<22&&Math.abs(p.y+20-k.y)<40){k.on=1;cur={x:k.x-8,y:k.y-20};sfx.coin();spawn(10,k.x,k.y-20,'#19b5b0',90);toast('Punkt kontrolny! 🏺')}
 coins=coins.filter(n=>{if(Math.abs(n.x-(p.x+8))<14&&Math.abs(n.y-(p.y+10))<16){score+=n.ty?100:50;sfx.coin();spawn(6,n.x,n.y,'#ffd23a',80);return false}return true});
 parts=parts.filter(q=>{q.l-=dt;q.vy+=400*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});
